@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="Arial, sans-serif" font-size="16" fill="#202441">
+<title>Average clustering score and median runtime across 40 shared datasets</title>
+<rect width="1000" height="400" rx="16" fill="#f7f8fd"/>
+<text x="36" y="43" font-size="23" font-weight="bold">Clustering quality vs. runtime</text>
+<circle cx="563" cy="36" r="6" fill="#99aac8"/><text x="579" y="42">Other variants (67)</text>
+<path d="M761 36h37" stroke="#614ce4" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="780" cy="36" r="6" fill="#614ce4"/><text x="805" y="42">Pareto frontier (9)</text>
+<text x="34" y="73" font-size="14" fill="#566182">Avg6</text>
+<g transform="translate(0 310.00)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.25</text></g>
+<g transform="translate(0 277.50)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.30</text></g>
+<g transform="translate(0 245.00)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.35</text></g>
+<g transform="translate(0 212.50)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.40</text></g>
+<g transform="translate(0 180.00)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.45</text></g>
+<g transform="translate(0 147.50)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.50</text></g>
+<g transform="translate(0 115.00)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.55</text></g>
+<g transform="translate(0 82.50)"><path d="M78 0H948" stroke="#d9dfed" stroke-dasharray="4 4"/><text x="64" y="5" text-anchor="end" fill="#566182">0.60</text></g>
+<g transform="translate(78.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">0.01</text></g>
+<g transform="translate(252.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">0.1</text></g>
+<g transform="translate(426.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">1</text></g>
+<g transform="translate(600.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">10</text></g>
+<g transform="translate(774.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">100</text></g>
+<g transform="translate(948.00 310)"><path d="M0 0V-227.5" stroke="#d9dfed" stroke-dasharray="4 4"/><text y="26" text-anchor="middle" fill="#566182">1000</text></g>
+<polyline points="107.95,184.02 144.98,174.19 166.85,172.73 180.41,163.45 369.16,159.48 421.26,159.09 446.24,155.91 579.28,144.74 643.83,110.60" fill="none" stroke="#614ce4" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g transform="translate(191.45 181.25)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(420.91 180.43)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(530.51 297.93)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(535.76 184.07)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(379.03 167.76)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(313.27 163.52)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(241.13 187.99)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(230.44 171.38)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(516.75 166.90)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(466.53 199.76)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(401.51 162.18)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(185.70 227.15)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(343.17 167.98)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(295.94 212.14)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(258.49 201.11)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(552.15 196.85)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(497.61 183.49)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(203.50 195.53)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(534.74 179.46)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(500.28 177.13)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(183.36 180.76)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(326.96 173.82)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(183.17 173.66)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(256.80 174.98)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(188.96 207.07)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(176.46 213.43)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(181.81 222.96)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(220.87 194.24)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(666.45 165.64)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(183.73 173.64)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(312.67 173.01)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(280.41 188.27)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(334.03 181.52)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(190.19 179.07)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(265.21 247.45)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(276.85 220.57)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(502.74 176.19)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(235.63 207.25)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(491.82 194.68)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(319.53 226.61)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(404.82 209.10)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(406.85 209.61)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(390.72 205.99)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(278.60 213.95)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(367.43 173.59)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(276.78 197.78)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(316.42 194.74)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(337.86 209.08)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(354.66 205.41)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(185.62 179.90)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(195.85 191.97)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(394.86 191.53)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(211.31 222.54)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(178.25 197.49)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(261.68 175.49)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(415.32 253.66)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(411.74 253.83)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(788.35 198.51)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(154.03 174.60)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(318.25 207.53)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(856.04 215.51)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(684.95 253.72)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(184.44 187.59)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(244.90 196.45)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(315.39 287.26)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(318.36 193.45)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(193.40 175.97)"><circle r="5.4" fill="#99aac8" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(107.95 184.02)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+<text text-anchor="middle" font-weight="bold" y="-16">EAC</text>
+</g>
+<g transform="translate(144.98 174.19)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(166.85 172.73)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(180.41 163.45)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+<text text-anchor="middle" font-weight="bold" y="-16">LWGP</text>
+</g>
+<g transform="translate(369.16 159.48)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(421.26 159.09)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+<text text-anchor="middle" font-weight="bold" y="-16">AWEC-S</text>
+</g>
+<g transform="translate(446.24 155.91)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+</g>
+<g transform="translate(579.28 144.74)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+<text text-anchor="middle" font-weight="bold" y="-16">TMEC</text>
+</g>
+<g transform="translate(643.83 110.60)"><circle r="6.7" fill="#614ce4" stroke="white" stroke-width="1.2"/>
+<text text-anchor="middle" font-weight="bold" y="-16">GTLEC</text>
+</g>
+<text x="512" y="376" text-anchor="middle" fill="#445071">Median runtime in seconds · log scale</text></svg>

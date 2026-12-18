@@ -1,267 +1,111 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ensemble Clustering Review Explorer</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>
-      window.MathJax = {
-        tex: {
-          inlineMath: [["$", "$"], ["\\(", "\\)"]],
-        },
-        svg: {
-          fontCache: "global",
-        },
-      };
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Ensemble Explorer · Clustering benchmark</title>
+    <link rel="icon" href="cluster.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="benchmark.js"></script>
+    <script defer src="experiments.js"></script>
+    <script defer src="app.js"></script>
   </head>
   <body>
-    <header class="app-header">
-      <div class="brand">
-        <p class="eyebrow">Interactive Review Companion</p>
-        <h1>Ensemble Clustering Review Explorer</h1>
-        <p id="sourceStamp" class="source-stamp">Loading data...</p>
-      </div>
-      <div class="header-controls">
-        <label class="field search-field">
-          <span>Search</span>
-          <input id="globalSearch" type="search" autocomplete="off" placeholder="method, venue, category, year, parameter">
-        </label>
-        <label class="field compact-field">
-          <span>Metric</span>
-          <select class="metric-select" id="globalMetric"></select>
-        </label>
-        <div class="header-button-wrap">
-          <button id="readmeButton" class="secondary-button" type="button" aria-haspopup="dialog" aria-controls="readmeModal" aria-expanded="false">README</button>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="#overview"
+          ><img src="cluster.svg" width="35" height="35" alt="" />Ensemble<span>Explorer</span></a
+        >
+        <nav aria-label="Benchmark views">
+          <a href="#overview">Overview</a>
+          <a href="#runtime">Runtime</a>
+          <a href="#tuning">Hyperparameters</a>
+          <a href="#pareto">Pareto frontier</a>
+          <button id="more" aria-expanded="false" aria-controls="moreMenu">
+            Data <i data-icon="down"></i>
+          </button>
+        </nav>
+        <div class="tools">
+          <button data-action="protocol"><i data-icon="book"></i>Protocol</button>
+          <a
+            aria-label="GitHub repository"
+            title="GitHub repository"
+            href="https://github.com/xuz2019/Ensemble-Clustering-Review"
+            target="_blank"
+            rel="noopener"
+            ><i data-icon="github"></i
+          ></a>
+        </div>
+        <div class="menu" id="moreMenu" hidden>
+          <a href="#datasets">Dataset browser</a>
+          <a href="#heatmap">Score heatmap</a>
+          <a href="#experiments">Supplementary analyses</a>
         </div>
       </div>
-      <nav class="tabs" aria-label="Explorer sections">
-        <button id="overview-tab" class="tab is-active" type="button" data-tab="overview">Overview</button>
-        <button id="ranking-tab" class="tab" type="button" data-tab="ranking">Ranking</button>
-        <button id="methods-tab" class="tab" type="button" data-tab="methods">Methods</button>
-        <button id="datasets-tab" class="tab" type="button" data-tab="datasets">Datasets</button>
-        <button id="heatmap-tab" class="tab" type="button" data-tab="heatmap">Heatmap</button>
-      </nav>
     </header>
-
-    <main class="workspace">
-      <section id="overview" class="tab-panel is-active" aria-labelledby="overview-tab">
-        <div id="overviewStats" class="stat-grid"></div>
-
-        <div class="toolbar">
-          <label class="field">
-            <span>Big Category</span>
-            <select id="overviewBigCategory"></select>
-          </label>
-          <label class="field">
-            <span>Small Category</span>
-            <select id="overviewCategory"></select>
-          </label>
-          <label class="field">
-            <span>Venue</span>
-            <select id="overviewVenue"></select>
-          </label>
-          <label class="field compact-field">
-            <span>Sort</span>
-            <select id="overviewSort">
-              <option value="year-desc">Year new-old</option>
-              <option value="year-asc">Year old-new</option>
-              <option value="method-asc">Method A-Z</option>
-              <option value="venue-asc">Venue A-Z</option>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 id="title">Ensemble clustering benchmark</h1>
+          <div class="facts" id="facts"></div>
+        </div>
+        <div id="actions">
+          <label class="metric"
+            >Metric
+            <select id="metric" aria-label="Score metric"></select
+          ></label>
+          <button class="primary" id="download"><i data-icon="download"></i>Export CSV</button>
+        </div>
+      </div>
+      <section id="visual" class="visual" aria-label="Benchmark charts"></section>
+      <section id="extras"></section>
+      <section id="board" class="panel" hidden>
+        <div class="boardHead">
+          <h2 id="tableTitle"></h2>
+          <span id="count"></span>
+          <div class="filters">
+            <label class="search"
+              ><i data-icon="search"></i
+              ><input id="search" type="search" aria-label="Search variants" placeholder="Search variants…"
+            /></label>
+            <select id="category" aria-label="Filter category"></select>
+            <select id="device" aria-label="Filter device">
+              <option value="">All devices</option>
+              <option>CPU</option>
+              <option>GPU</option>
             </select>
-          </label>
-        </div>
-
-        <section class="panel">
-          <div class="section-head">
-            <h2>Method Taxonomy</h2>
-            <span id="overviewCountLabel" class="muted"></span>
-          </div>
-          <div class="overview-summary">
-            <div id="overviewTaxonomy" class="taxonomy-grid"></div>
-          </div>
-          <div id="overviewTable" class="table-wrapper overview-table-wrapper"></div>
-        </section>
-      </section>
-
-      <section id="ranking" class="tab-panel" aria-labelledby="ranking-tab">
-        <div class="toolbar">
-          <label class="field">
-            <span>Big Category</span>
-            <select id="rankingBigCategory"></select>
-          </label>
-          <label class="field">
-            <span>Small Category</span>
-            <select id="rankingCategory"></select>
-          </label>
-          <label class="field">
-            <span>Venue</span>
-            <select id="rankingVenue"></select>
-          </label>
-        </div>
-
-        <div class="method-layout ranking-layout">
-          <section class="panel table-panel">
-            <div class="section-head">
-              <h2>Average Rank</h2>
-              <span id="rankingCountLabel" class="muted"></span>
-            </div>
-            <div id="rankingTable" class="table-wrapper"></div>
-          </section>
-
-          <aside class="panel detail-panel">
-            <div id="rankingDetail"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="methods" class="tab-panel" aria-labelledby="methods-tab">
-        <div class="toolbar">
-          <label class="field">
-            <span>Category</span>
-            <select id="methodCategory"></select>
-          </label>
-          <label class="field">
-            <span>Venue</span>
-            <select id="methodVenue"></select>
-          </label>
-          <label class="field compact-field">
-            <span>Sort</span>
-            <select id="methodSort">
-              <option value="metric-desc">Metric high</option>
-              <option value="metric-asc">Metric low</option>
-              <option value="runtime-asc">Runtime low</option>
-              <option value="runtime-desc">Runtime high</option>
-              <option value="method-asc">Method A-Z</option>
+            <select id="dimension" aria-label="Filter hyperparameters">
+              <option value="">All settings</option>
+              <option value="0">No search</option>
+              <option value="tuned">Tuned only</option>
+              <option value="1">1 tuned</option>
+              <option value="2">2 tuned</option>
+              <option value="3">3 tuned</option>
             </select>
-          </label>
-        </div>
-
-        <div class="method-layout">
-          <section class="panel table-panel">
-            <div class="section-head">
-              <h2>Methods</h2>
-              <span id="methodCountLabel" class="muted"></span>
-            </div>
-            <div id="methodTable" class="table-wrapper"></div>
-          </section>
-
-          <aside class="panel detail-panel">
-            <div id="methodDetail"></div>
-          </aside>
-        </div>
-      </section>
-
-      <section id="datasets" class="tab-panel" aria-labelledby="datasets-tab">
-        <div class="toolbar">
-          <label class="field wide-field">
-            <span>Dataset</span>
-            <select id="datasetSelect"></select>
-          </label>
-        </div>
-
-        <div class="dashboard-grid">
-          <section class="panel span-4">
-            <div class="section-head">
-              <h2>Dataset Profile</h2>
-              <span id="datasetMetaLabel" class="muted"></span>
-            </div>
-            <div id="datasetProfile"></div>
-          </section>
-
-          <section class="panel span-8">
-            <div class="section-head">
-              <h2>Best Methods</h2>
-              <span id="datasetMetricLabel" class="muted"></span>
-            </div>
-            <div id="datasetTopChart" class="chart-frame"></div>
-          </section>
-
-          <section class="panel span-12">
-            <div class="section-head">
-              <h2>Dataset Ranking</h2>
-              <span id="datasetRankLabel" class="muted"></span>
-            </div>
-            <div id="datasetRanking" class="table-wrapper"></div>
-          </section>
-        </div>
-      </section>
-
-      <section id="heatmap" class="tab-panel" aria-labelledby="heatmap-tab">
-        <div class="toolbar heatmap-toolbar">
-          <label class="field">
-            <span>Category</span>
-            <select id="heatmapCategory"></select>
-          </label>
-          <label class="field compact-field">
-            <span>Methods</span>
-            <select id="heatmapMethodCount">
-              <option value="all" selected>All</option>
-              <option value="12">12</option>
-              <option value="20">20</option>
-              <option value="30">30</option>
-              <option value="50">50</option>
-            </select>
-          </label>
-          <label class="field wide-field">
-            <span>Datasets</span>
-            <div id="heatmapDatasetPicker" class="multi-select">
-              <button id="heatmapDatasetsButton" class="multi-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
-                <span id="heatmapDatasetsSummary">Loading datasets...</span>
-              </button>
-              <div id="heatmapDatasetsMenu" class="multi-select-menu" hidden>
-                <div id="heatmapDatasetsList" class="multi-select-list" role="listbox" aria-multiselectable="true"></div>
-              </div>
-            </div>
-          </label>
-          <div class="button-row">
-            <button id="selectAllDatasets" class="secondary-button" type="button">Select all</button>
           </div>
         </div>
-
-        <section class="panel">
-          <div class="section-head">
-            <h2>Metric Heatmap</h2>
-            <span id="heatmapLabel" class="muted"></span>
-          </div>
-          <div id="heatmapTable" class="table-wrapper heatmap-wrapper"></div>
-        </section>
+        <div id="results" class="scroll"></div>
+        <p class="note" id="tableNote"></p>
       </section>
-
-      <section id="loadError" class="load-error" hidden></section>
+      <footer>
+        <span>Ensemble Clustering Survey &nbsp; / &nbsp; 18 Dec 2026</span
+        ><a
+          href="https://github.com/xuz2019/Ensemble-Clustering-Review/tree/main/data"
+          target="_blank"
+          rel="noopener"
+          >Source tables ↗</a
+        >
+      </footer>
     </main>
-
-    <div id="readmeModal" class="modal-shell" hidden>
-      <div id="readmeBackdrop" class="modal-backdrop"></div>
-      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="readmeTitle">
-        <div class="modal-head">
-          <div>
-            <p class="modal-eyebrow">About This Web</p>
-            <h2 id="readmeTitle">README</h2>
-          </div>
-          <button id="readmeClose" class="icon-button" type="button" aria-label="Close README">Close</button>
-        </div>
-
-        <div class="modal-body">
-          <p id="readmeSummary" class="modal-copy">Loading summary...</p>
-
-          <div class="modal-grid">
-            <article class="modal-card">
-              <h3>What It Covers</h3>
-              <ul id="readmeCoverage" class="modal-list"></ul>
-            </article>
-          </div>
-
-          <article class="modal-card modal-card-full">
-            <h3>Views</h3>
-            <ul id="readmeViews" class="modal-list"></ul>
-          </article>
-        </div>
-      </section>
-    </div>
-
-    <script src="app.js"></script>
+    <div id="compareBar" hidden></div>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="dialogTop">
+        <h2 id="dialogTitle"></h2>
+        <button data-action="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <div id="tip" role="tooltip" hidden></div>
   </body>
 </html>
