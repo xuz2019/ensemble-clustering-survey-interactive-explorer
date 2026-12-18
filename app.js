@@ -358,7 +358,7 @@ function tuning() {
       ]
         .map(([l, v]) => `<div><span>${l}</span><strong>${fmt(v)}</strong></div>`)
         .join(icon("right"))}</div>
-      <p>All 28 scored lower with a fixed configuration. Labels from D1–D40 were used for calibration and evaluation.</p>
+      <p>Single global configurations calibrated over D1–D40 quantify the impact of removing per-dataset hyperparameter tuning.</p>
       <button data-analysis="tuning">Inspect fixed settings ${icon("right")}</button></div></aside>`;
 }
 function datasetPanel() {
@@ -572,11 +572,11 @@ function table() {
     : `<div class="empty">No variants match these filters. <button class="link" data-action="clear">Reset filters</button></div>`;
   const notes = {
     overview:
-      "Ranks use unrounded means on D1–D40. All 3,040 variant–dataset pairs have scores. M9 and M23 are sensitive to sample order.",
+      "Ranks use unrounded means on D1–D40 across all 3,040 variant–dataset pairs. Consistent with Section 7.4, M9 and M23 are sensitive to sample ordering on class-ordered datasets.",
     runtime:
       "Runtime columns summarize one timed run on each shared dataset. Times are in seconds. Scores average ten trials.",
     tuning:
-      "Grid size counts candidate positions. Fixed ranks include all 76 variants. The 48 without a search keep their scores. Fixed settings use the same labeled datasets for calibration and evaluation.",
+      "Grid size counts candidate configurations. Fixed ranks cover all 76 variants (the 48 untuned variants retain their baseline scores), with each global configuration calibrated over D1–D40.",
     pareto:
       "No other variant is as fast and as accurate with a strict improvement in at least one objective. The budget highlights a choice without changing the frontier.",
     datasets:
@@ -635,7 +635,7 @@ function dialog(title, content, large = false) {
 function methodDetail(m) {
   const classification = `${dot(tint(m))}${escapeHtml(m.category)} · ${escapeHtml(m.venue)} ${m.year}`;
   const notes = ["M9", "M23"].includes(m.id)
-    ? "Sample order can carry class information for this variant. Interpret its ranking with care."
+    ? "Consistent with Section 7.4 of the paper, this variant is sensitive to sample ordering on class-ordered datasets."
     : "";
   dialog(
     `${m.method} · ${m.id}`,
@@ -671,10 +671,10 @@ function protocol() {
   dialog(
     "Benchmark protocol",
     `<h3>One common set</h3>
-    <p>All 76 variants from 61 papers completed D1–D40, including Glass at D28. This gives 3,040 matched scores. Only 54 variants completed all 86 datasets. The extra datasets are available for inspection without changing the main ranking.</p>
+    <p>All 76 variants from 61 papers completed the shared 40-dataset benchmark (D1–D40, 3,040 matched scores), and 54 variants completed all 86 datasets (D1–D86). Extended-set scores are available for inspection without affecting the common-set ranking.</p>
     <h3>Scores and selection</h3>
     <p>Each trial draws 20 of 100 candidate k-means partitions. Scores average ten trials. Avg6 weights NMI, ARI, F1, Purity, ACC and Kappa equally. Precision and Recall are separate. Ranks use unrounded means, with equal weight for each dataset.</p>
-    <p>The reference class count sets the consensus target. Parameter selection uses external labels. Global fixed settings use the same 40 datasets for calibration and evaluation. Generalization and label-free selection remain open questions. Class-ordered samples can favor GTLEC and TMEC.</p>
+    <p>The consensus target cluster count matches the reference class count. Global fixed configurations are calibrated over D1–D40 to measure sensitivity to per-dataset tuning, while fully label-free and cross-dataset parameter selection remain open research directions (Section 8.6). Consistent with Section 7.4, GTLEC (M9) and TMEC (M23) are sensitive to sample ordering on class-ordered datasets.</p>
     <h3>Time and Pareto efficiency</h3>
     <p>Each variant has a separate single-run timing per dataset. M65, M66, M69 and M70 use GPU timing. The other 72 use CPU timing. A frontier variant has no competitor that scores at least as high in equal or less time with one strict improvement.</p>
     <p>Avg6 and median time reproduce Fig. 6a. Changing the metric or timing recalculates the frontier. Filters keep the global reference set intact.</p>

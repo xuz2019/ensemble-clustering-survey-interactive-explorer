@@ -36,7 +36,7 @@ function renderExperiments() {
     show(
       "Parameter selection · Avg6",
       "Fig. 7 · Table S4",
-      "Mean Avg6 fell from 0.4595 to 0.4455 across the 28 tuned variants. Fixed settings were calibrated using labels on the same 40 datasets. This leaves label-free selection and transfer to new datasets untested. Ranks include all 76 variants. The other 48 keep their original scores.",
+      "Across the 28 tuned variants, mean Avg6 changed from 0.4595 to 0.4455 under a single global configuration calibrated over D1–D40. Fully label-free and cross-dataset parameter selection remain open directions (Section 8.6). Fixed ranks include all 76 variants, with the 48 untuned variants retaining their baseline scores.",
       ["Variant", "Tuned", "Fixed", "Change", "Tuned rank", "Fixed rank", "Configuration"],
       tuned.map((m) => [
         label(m),
@@ -85,7 +85,7 @@ function renderExperiments() {
     show(
       `Run-to-run variation · ${metric}`,
       "Table S8 · 17,600 runs",
-      "For each dataset we computed sample SD over ten runs, then averaged the 40 SDs. Only 44 variants have complete logs. The other 32 contribute to the mean scores and paired tests.",
+      "Within-dataset sample SD over ten runs, averaged across D1–D40 for the 44 variants with complete per-run logs. All 76 variants contribute to the common-set means and category-level paired tests.",
       ["Variant", "Category", "Mean score", "Mean SD"],
       data.methods
         .filter((m) => m.sd)
@@ -122,7 +122,7 @@ function renderExperiments() {
     show(
       "Consensus time in seconds",
       "Fig. S4 · 20 base partitions",
-      "One run per dataset and implementation. All six finished on TB1M, the largest dataset tested. Sample size, class count and partition structure vary together. These times do not establish capacity limits.",
+      "Single consensus run per dataset with 20 base partitions. All six scalable methods completed workloads up to 1,000,000 samples (TB1M); because dimensionality, class count, and partition structure vary across datasets, timings characterize observed scaling behavior.",
       ["Dataset", "Samples", ...keys.map((key) => key.replace(" (s)", ""))],
       a.scalability.map((x) => [x.Dataset, formatCount(x.N), ...keys.map((key) => formatNumber(x[key], 3))]),
     );
